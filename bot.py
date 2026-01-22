@@ -1,0 +1,15 @@
+from telegram import Update
+from telegram.ext import Application, CommandHandler, ContextTypes
+import os
+
+TOKEN = os.getenv("BOT_TOKEN")
+
+app = Application.builder().token(TOKEN).build()
+
+async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    await update.message.reply_text("🤖 Achadinhos Tech Shopee BR está ONLINE!")
+
+app.add_handler(CommandHandler("start", start))
+
+print("Bot rodando...")
+app.run_polling()
